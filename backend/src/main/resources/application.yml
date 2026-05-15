@@ -1,0 +1,73 @@
+spring:
+  application:
+    name: ai-bot-platform
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/aibot}
+    username: ${DB_USER:aibot}
+    password: ${DB_PASSWORD:aibot}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        format_sql: true
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 55MB
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+server:
+  servlet:
+    session:
+      cookie:
+        same-site: lax
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      probes:
+        enabled: true
+
+app:
+  jwt:
+    secret: ${JWT_SECRET:change-me-change-me-change-me-change-me}
+    access-token-minutes: 30
+    refresh-token-days: 14
+  cors-origins: ${CORS_ORIGINS:http://localhost:5173}
+  upload-root: ${UPLOAD_ROOT:./data/uploads}
+  base-url: ${APP_BASE_URL:http://localhost:8080}
+  qdrant:
+    url: ${QDRANT_URL:http://localhost:6333}
+    collection-name: bot-knowledge-nvidia
+    vector-size: 4096
+    timeout-seconds: ${QDRANT_TIMEOUT_SECONDS:30}
+  ai:
+    base-url: ${AI_BASE_URL:https://integrate.api.nvidia.com/v1}
+    api-key: ${NVIDIA_API_KEY:}
+    chat-model: ${AI_CHAT_MODEL:nvidia/llama-3.1-nemotron-nano-8b-v1}
+    embedding-model: ${AI_EMBEDDING_MODEL:nvidia/nv-embed-v1}
+    max-output-tokens: ${AI_MAX_OUTPUT_TOKENS:1024}
+    timeout-seconds: ${AI_TIMEOUT_SECONDS:60}
+  ingestion:
+    chunk-size: 1200
+    chunk-overlap: 200
+    executor-core-size: 2
+    executor-max-size: 4
+    executor-queue-capacity: 50
+  ocr:
+    enabled: ${OCR_ENABLED:true}
+    languages: ${OCR_LANGUAGES:vie+eng}
+    dpi: ${OCR_DPI:200}
+    timeout-seconds: ${OCR_TIMEOUT_SECONDS:120}
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui/index.html

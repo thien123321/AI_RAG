@@ -1,0 +1,11 @@
+backend/target/
+frontend/dist/
+frontend/node_modules/
+.idea/
+.vscode/
+.env
+*.log
+*.tmp
+infra/.env
+data/
+
